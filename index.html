@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Новый год с Тимофеевичем</title>
+<style>body{margin:0;font:14px system-ui,sans-serif;color:#331522}p{padding:8px;margin:0}</style>
+<div id="vk_playlist_-244369478_1"></div>
+<p id="status" role="status">Загружаем ВК Музыку…</p>
+<script>
+(() => {
+    const status = document.getElementById('status');
+    const unavailable = () => { status.textContent = 'ВК Музыка не загрузилась. Попробуйте закрыть и открыть плейлист снова.'; };
+    const script = document.createElement('script');
+    script.src = 'https://vk.ru/js/api/openapi.js';
+    const timer = setTimeout(unavailable, 12000);
+    script.onload = () => {
+        clearTimeout(timer);
+        try {
+            VK.Widgets.Playlist("vk_playlist_-244369478_1", -244369478, 1, "", {});
+            status.hidden = true;
+        } catch (_) { unavailable(); }
+    };
+    script.onerror = () => { clearTimeout(timer); unavailable(); };
+    document.head.append(script);
+})();
+</script>
+</html>
